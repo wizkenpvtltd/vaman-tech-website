@@ -206,7 +206,8 @@ h3 { font-size: 1.15rem; letter-spacing: -0.01em; }
 
 /* --- Brand lockup (enlarged) --- */
 .brand { display: flex; align-items: center; gap: 14px; margin-right: auto; }
-.brand-mark { width: 52px; height: 52px; flex-shrink: 0; }
+/* Mark is 187x232 (portrait) — size by height so it never squashes. */
+.brand-mark { height: 52px; width: auto; flex-shrink: 0; }
 .brand-words { display: flex; flex-direction: column; line-height: 1.1; }
 .brand-name {
     font-size: 1.22rem;
@@ -619,7 +620,7 @@ h3 { font-size: 1.15rem; letter-spacing: -0.01em; }
     padding-bottom: var(--sp-5);
 }
 .footer-brand { display: flex; gap: var(--sp-2); align-items: flex-start; }
-.footer-brand .brand-mark { width: 46px; height: 46px; }
+.footer-brand .brand-mark { height: 46px; width: auto; }
 .footer-brand .brand-name {
     font-size: 1.05rem; font-weight: 800; letter-spacing: 0.08em;
     margin-bottom: 6px;
@@ -649,7 +650,7 @@ h3 { font-size: 1.15rem; letter-spacing: -0.01em; }
     .nav-menu { display: none; }
     .menu-toggle { display: flex; }
     .nav-cta { display: none; }
-    .brand-mark { width: 46px; height: 46px; }
+    .brand-mark { height: 46px; width: auto; }
     .footer-grid { grid-template-columns: 1fr 1fr; }
     .footer-brand { grid-column: 1 / -1; }
 }
