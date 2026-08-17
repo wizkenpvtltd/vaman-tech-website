@@ -1,203 +1,164 @@
-// ===== MOBILE MENU TOGGLE =====
-const menuToggle = document.querySelector('.menu-toggle');
-const mobileMenu = document.querySelector('.mobile-menu');
+/* Vaman Tech — interactions */
+(function () {
+    'use strict';
 
-menuToggle.addEventListener('click', () => {
-    mobileMenu.classList.toggle('active');
-    menuToggle.classList.toggle('active');
-});
+    var root = document.documentElement;
 
-// Close mobile menu when clicking on a link
-document.querySelectorAll('.mobile-nav-link').forEach(link => {
-    link.addEventListener('click', () => {
-        mobileMenu.classList.remove('active');
-        menuToggle.classList.remove('active');
-    });
-});
+    /* ---------- Theme toggle (persisted) ---------- */
+    var themeToggle = document.getElementById('themeToggle');
 
-// ===== ACCORDION TOGGLES (CHALLENGES & FAQs) =====
-function setupAccordions(selector) {
-    document.querySelectorAll(selector).forEach(item => {
-        const trigger = item.querySelector('.challenge-trigger') || item.querySelector('.faq-trigger');
+    function applyTheme(theme) {
+        root.setAttribute('data-theme', theme);
+        try { localStorage.setItem('vt-theme', theme); } catch (e) {}
 
-        trigger.addEventListener('click', () => {
-            // Close other items
-            document.querySelectorAll(selector).forEach(otherItem => {
-                if (otherItem !== item) {
-                    otherItem.classList.remove('open');
+        if (themeToggle) {
+            var next = theme === 'dark' ? 'light' : 'dark';
+            themeToggle.setAttribute('aria-label', 'Switch to ' + next + ' mode');
+        }
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#0A0E14' : '#FFFFFF');
+    }
+
+    if (themeToggle) {
+        applyTheme(root.getAttribute('data-theme') || 'dark');
+        themeToggle.addEventListener('click', function () {
+            applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+        });
+    }
+
+    /* ---------- Mobile menu ---------- */
+    var menuToggle = document.getElementById('menuToggle');
+    var mobileMenu = document.getElementById('mobileMenu');
+
+    function closeMenu() {
+        if (!mobileMenu) return;
+        mobileMenu.classList.remove('open');
+        menuToggle.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Open menu');
+    }
+
+    if (menuToggle && mobileMenu) {
+        menuToggle.addEventListener('click', function () {
+            var open = mobileMenu.classList.toggle('open');
+            menuToggle.classList.toggle('open', open);
+            menuToggle.setAttribute('aria-expanded', String(open));
+            menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        });
+
+        mobileMenu.querySelectorAll('a').forEach(function (link) {
+            link.addEventListener('click', closeMenu);
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') closeMenu();
+        });
+    }
+
+    /* ---------- Accordions ---------- */
+    document.querySelectorAll('[data-accordion]').forEach(function (group) {
+        var items = Array.prototype.slice.call(group.querySelectorAll('.acc-item'));
+
+        items.forEach(function (item) {
+            var trigger = item.querySelector('.acc-trigger');
+            if (!trigger) return;
+
+            trigger.addEventListener('click', function () {
+                var willOpen = !item.classList.contains('open');
+
+                // One panel open at a time within a group.
+                items.forEach(function (other) {
+                    other.classList.remove('open');
+                    var t = other.querySelector('.acc-trigger');
+                    if (t) t.setAttribute('aria-expanded', 'false');
+                });
+
+                if (willOpen) {
+                    item.classList.add('open');
+                    trigger.setAttribute('aria-expanded', 'true');
                 }
             });
-
-            // Toggle current item
-            item.classList.toggle('open');
         });
     });
-}
 
-setupAccordions('.challenge-item');
-setupAccordions('.faq-item');
+    /* ---------- Flip cards (hover is CSS; this adds tap + keyboard) ---------- */
+    document.querySelectorAll('.flip-card').forEach(function (card) {
+        function toggle() {
+            var flipped = card.classList.toggle('flipped');
+            card.setAttribute('aria-pressed', String(flipped));
+        }
 
-// ===== CAROUSEL FUNCTIONALITY =====
-class Carousel {
-    constructor() {
-        this.carousel = document.querySelector('.carousel');
-        this.items = document.querySelectorAll('.carousel-item');
-        this.prevBtn = document.querySelector('.carousel-prev');
-        this.nextBtn = document.querySelector('.carousel-next');
-        this.dotsContainer = document.querySelector('.carousel-dots');
-        this.currentIndex = 0;
-
-        this.init();
-    }
-
-    init() {
-        this.createDots();
-        this.attachEventListeners();
-        this.updateDots();
-    }
-
-    createDots() {
-        this.items.forEach((_, index) => {
-            const dot = document.createElement('div');
-            dot.classList.add('carousel-dot');
-            if (index === 0) dot.classList.add('active');
-            dot.addEventListener('click', () => this.goToSlide(index));
-            this.dotsContainer.appendChild(dot);
+        card.addEventListener('click', toggle);
+        card.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                toggle();
+            }
         });
-    }
-
-    attachEventListeners() {
-        this.prevBtn.addEventListener('click', () => this.prev());
-        this.nextBtn.addEventListener('click', () => this.next());
-    }
-
-    goToSlide(index) {
-        this.currentIndex = index;
-        this.carousel.scrollTo({
-            left: index * this.items[0].offsetWidth,
-            behavior: 'smooth'
+        // Leaving with the pointer clears a tap-flip so hover stays predictable.
+        card.addEventListener('mouseleave', function () {
+            card.classList.remove('flipped');
+            card.setAttribute('aria-pressed', 'false');
         });
-        this.updateDots();
-    }
-
-    next() {
-        this.currentIndex = (this.currentIndex + 1) % this.items.length;
-        this.goToSlide(this.currentIndex);
-    }
-
-    prev() {
-        this.currentIndex = (this.currentIndex - 1 + this.items.length) % this.items.length;
-        this.goToSlide(this.currentIndex);
-    }
-
-    updateDots() {
-        document.querySelectorAll('.carousel-dot').forEach((dot, index) => {
-            dot.classList.toggle('active', index === this.currentIndex);
-        });
-    }
-}
-
-// Initialize carousel if it exists
-if (document.querySelector('.carousel')) {
-    new Carousel();
-}
-
-// ===== FORM HANDLING =====
-const contactForm = document.querySelector('.contact-form');
-if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-
-        const formData = {
-            name: document.getElementById('name').value,
-            email: document.getElementById('email').value,
-            company: document.getElementById('company').value,
-            message: document.getElementById('message').value
-        };
-
-        // For now, just show a success message
-        // In production, this would send to a backend service
-        alert(`Thank you, ${formData.name}! We'll review your assessment request and contact you shortly.`);
-
-        // Reset form
-        contactForm.reset();
     });
-}
 
-// ===== SMOOTH SCROLL FOR NAVIGATION =====
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        const href = this.getAttribute('href');
-        if (href !== '#contact') {
+    /* ---------- Navbar shadow on scroll ---------- */
+    var navbar = document.getElementById('navbar');
+    if (navbar) {
+        var ticking = false;
+        window.addEventListener('scroll', function () {
+            if (ticking) return;
+            ticking = true;
+            window.requestAnimationFrame(function () {
+                navbar.classList.toggle('scrolled', window.scrollY > 24);
+                ticking = false;
+            });
+        }, { passive: true });
+    }
+
+    /* ---------- Hero video fallback ---------- */
+    var heroVideo = document.querySelector('.hero-video');
+    if (heroVideo) {
+        heroVideo.addEventListener('error', function () {
+            heroVideo.remove();
+            var hero = document.querySelector('.hero');
+            if (hero) {
+                hero.style.background =
+                    'linear-gradient(135deg, #0B3FA3 0%, #0A6B8F 55%, #0F7A54 100%)';
+            }
+        });
+    }
+
+    /* ---------- Contact form ----------
+       NOTE: no backend is wired up yet. This validates and reports locally only;
+       submissions are NOT delivered anywhere. Replace with a real endpoint
+       (Formspree, a Vercel serverless function, etc.) before launch. */
+    var form = document.getElementById('contactForm');
+    var note = document.getElementById('formNote');
+
+    if (form) {
+        form.addEventListener('submit', function (e) {
             e.preventDefault();
-            const target = document.querySelector(href);
-            if (target) {
-                target.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start'
-                });
-            }
-        }
-    });
-});
 
-// ===== LAZY LOAD IMAGES =====
-if ('IntersectionObserver' in window) {
-    const imageObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const img = entry.target;
-                img.src = img.dataset.src;
-                img.classList.remove('lazy');
-                observer.unobserve(img);
+            var name = form.elements.name;
+            var email = form.elements.email;
+            var invalid = null;
+
+            [name, email].forEach(function (field) {
+                var ok = field.value.trim() !== '' &&
+                         (field.type !== 'email' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(field.value));
+                field.setAttribute('aria-invalid', String(!ok));
+                if (!ok && !invalid) invalid = field;
+            });
+
+            if (invalid) {
+                note.textContent = 'Please enter a valid name and work email.';
+                invalid.focus();
+                return;
             }
+
+            note.textContent =
+                'Not yet connected — this form needs a backend endpoint before it can send.';
         });
-    });
-
-    document.querySelectorAll('img.lazy').forEach(img => {
-        imageObserver.observe(img);
-    });
-}
-
-// ===== NAVBAR BACKGROUND ON SCROLL =====
-const navbar = document.querySelector('.navbar');
-window.addEventListener('scroll', () => {
-    if (window.scrollY > 50) {
-        navbar.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.1)';
-    } else {
-        navbar.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.05)';
     }
-});
-
-// ===== HERO VIDEO FALLBACK =====
-const heroVideo = document.querySelector('.hero-video');
-if (heroVideo) {
-    // If video fails to load, show a solid background instead
-    heroVideo.addEventListener('error', () => {
-        heroVideo.style.display = 'none';
-        const hero = document.querySelector('.hero');
-        hero.style.backgroundImage = 'linear-gradient(135deg, #0052CC, #2ECC71)';
-    });
-}
-
-// ===== PERFORMANCE: INTERSECTION OBSERVER FOR ANIMATIONS =====
-const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -100px 0px'
-};
-
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('in-view');
-            observer.unobserve(entry.target);
-        }
-    });
-}, observerOptions);
-
-// Observe all cards and sections for fade-in animations
-document.querySelectorAll('.card, .section, .pillar-card, .capability-card, .process-step').forEach(el => {
-    observer.observe(el);
-});
-
-console.log('Vaman Tech website loaded successfully');
+})();

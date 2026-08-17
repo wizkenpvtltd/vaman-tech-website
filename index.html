@@ -1,448 +1,689 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vaman Tech - GIS Solutions | Mapping Innovation</title>
-    <meta name="description" content="Enterprise-grade GIS solutions using ESRI ArcGIS. Scaling, migration, and optimization for utility networks and complex systems.">
-    <meta name="theme-color" content="#0052CC">
+    <title>Vaman Tech — Enterprise GIS Solutions | Mapping Innovation</title>
+    <meta name="description" content="Enterprise-grade GIS architecture, applications, and spatial data systems on the Esri ArcGIS platform. Utility Networks, Enterprise upgrades, migrations, and automation.">
+    <meta name="theme-color" content="#0A0E14">
+    <script>
+        // Applied before first paint to avoid a flash of the wrong theme.
+        (function () {
+            try {
+                var stored = localStorage.getItem('vt-theme');
+                if (stored === 'light' || stored === 'dark') {
+                    document.documentElement.setAttribute('data-theme', stored);
+                }
+            } catch (e) {}
+        })();
+    </script>
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-    <!-- Navigation -->
-    <header class="navbar">
-        <div class="container">
-            <div class="nav-wrapper">
-                <div class="logo-container">
-                    <img src="reference-materials/Logo.jpg" alt="Vaman Tech Logo" class="logo">
-                    <span class="brand-text">Vaman Tech</span>
-                </div>
-                <nav class="nav-menu">
-                    <a href="#capabilities" class="nav-link">Capabilities</a>
-                    <a href="#success-stories" class="nav-link">Success Stories</a>
-                    <a href="#faqs" class="nav-link">FAQs</a>
-                    <a href="#how-we-work" class="nav-link">How We Work</a>
-                    <a href="#contact" class="nav-link nav-contact">Contact</a>
-                </nav>
-                <button class="menu-toggle" aria-label="Toggle menu">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
+
+<!-- ===== SVG sprite: illustrations used on card fronts ===== -->
+<svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <defs>
+        <!-- Brand mark -->
+        <symbol id="mark" viewBox="0 0 64 64">
+            <path d="M32 3C19.3 3 9 13.3 9 26c0 15.5 19.3 32.6 22.1 35a1.4 1.4 0 0 0 1.8 0C35.7 58.6 55 41.5 55 26 55 13.3 44.7 3 32 3Z" fill="var(--brand-green)"/>
+            <path d="M32 3v58.4a1.4 1.4 0 0 0 .9-.4C35.7 58.6 55 41.5 55 26 55 13.3 44.7 3 32 3Z" fill="var(--brand-blue)"/>
+            <circle cx="32" cy="25" r="13.5" fill="#FFFFFF"/>
+            <g stroke="var(--brand-blue)" stroke-width="1.6" fill="none">
+                <circle cx="32" cy="25" r="13.5"/>
+                <ellipse cx="32" cy="25" rx="5.4" ry="13.5"/>
+                <path d="M18.5 25h27M20.6 17.6h22.8M20.6 32.4h22.8"/>
+            </g>
+            <path d="M45 8.5a21.5 21.5 0 0 1 10.4 12.8" stroke="var(--brand-orange)" stroke-width="4.4" stroke-linecap="round" fill="none"/>
+        </symbol>
+
+        <!-- Network of nodes and edges -->
+        <symbol id="illo-network" viewBox="0 0 120 80">
+            <g class="illo-line">
+                <path d="M18 58 L44 34 L74 46 L102 22"/>
+                <path d="M44 34 L52 62 L74 46"/>
+                <path d="M18 58 L52 62"/>
+            </g>
+            <g class="illo-node">
+                <circle cx="18" cy="58" r="6"/><circle cx="44" cy="34" r="6"/>
+                <circle cx="74" cy="46" r="6"/><circle cx="102" cy="22" r="6"/>
+                <circle cx="52" cy="62" r="6"/>
+            </g>
+        </symbol>
+
+        <!-- Stepped upgrade path -->
+        <symbol id="illo-upgrade" viewBox="0 0 120 80">
+            <g class="illo-fill-soft">
+                <rect x="14" y="52" width="20" height="16" rx="3"/>
+                <rect x="40" y="40" width="20" height="28" rx="3"/>
+                <rect x="66" y="28" width="20" height="40" rx="3"/>
+            </g>
+            <rect x="92" y="14" width="20" height="54" rx="3" class="illo-fill-accent"/>
+            <path d="M18 40 L48 28 L74 18 L100 6" class="illo-line"/>
+            <path d="M92 6 h10 v10" class="illo-line"/>
+        </symbol>
+
+        <!-- Stacked geodatabase -->
+        <symbol id="illo-database" viewBox="0 0 120 80">
+            <g class="illo-line">
+                <ellipse cx="60" cy="20" rx="30" ry="10"/>
+                <path d="M30 20v18c0 5.5 13.4 10 30 10s30-4.5 30-10V20"/>
+                <path d="M30 38v18c0 5.5 13.4 10 30 10s30-4.5 30-10V38"/>
+            </g>
+            <ellipse cx="60" cy="20" rx="30" ry="10" class="illo-fill-soft"/>
+            <circle cx="78" cy="56" r="3.5" class="illo-fill-accent"/>
+        </symbol>
+
+        <!-- Migration between environments -->
+        <symbol id="illo-migrate" viewBox="0 0 120 80">
+            <g class="illo-line">
+                <rect x="8" y="20" width="34" height="40" rx="4"/>
+                <rect x="78" y="20" width="34" height="40" rx="4"/>
+                <path d="M46 33h26"/><path d="M66 27l7 6-7 6"/>
+                <path d="M74 51H48"/><path d="M54 45l-7 6 7 6"/>
+            </g>
+            <rect x="78" y="20" width="34" height="40" rx="4" class="illo-fill-soft"/>
+        </symbol>
+
+        <!-- Application window with map -->
+        <symbol id="illo-app" viewBox="0 0 120 80">
+            <rect x="10" y="12" width="72" height="56" rx="5" class="illo-line"/>
+            <path d="M10 26h72" class="illo-line"/>
+            <g class="illo-fill-soft"><circle cx="19" cy="19" r="2.6"/><circle cx="28" cy="19" r="2.6"/></g>
+            <path d="M22 58l14-18 12 12 10-16 14 22Z" class="illo-fill-accent"/>
+            <rect x="88" y="24" width="24" height="44" rx="4" class="illo-line"/>
+            <path d="M88 60h24" class="illo-line"/>
+        </symbol>
+
+        <!-- Automation pipeline -->
+        <symbol id="illo-automation" viewBox="0 0 120 80">
+            <g class="illo-line">
+                <path d="M12 40h22"/><path d="M52 40h16"/><path d="M86 40h22"/>
+                <rect x="34" y="28" width="18" height="24" rx="3"/>
+                <rect x="68" y="28" width="18" height="24" rx="3"/>
+            </g>
+            <circle cx="43" cy="40" r="4" class="illo-fill-accent"/>
+            <circle cx="77" cy="40" r="4" class="illo-fill-accent"/>
+            <g class="illo-line"><path d="M12 22v36"/><path d="M108 22v36"/></g>
+        </symbol>
+
+        <!-- Stabilization / uptime chart -->
+        <symbol id="illo-stabilize" viewBox="0 0 120 80">
+            <path d="M12 62 L30 44 L44 52 L58 26 L74 34 L90 18 L108 24" class="illo-line"/>
+            <path d="M12 62 L30 44 L44 52 L58 26 L74 34 L90 18 L108 24 V70 H12 Z" class="illo-fill-soft"/>
+            <g class="illo-node"><circle cx="58" cy="26" r="4.5"/><circle cx="90" cy="18" r="4.5"/></g>
+        </symbol>
+
+        <!-- Utility network mesh -->
+        <symbol id="illo-utility" viewBox="0 0 120 80">
+            <g class="illo-line">
+                <path d="M20 62V30h80v32"/>
+                <path d="M40 62V44h40v18"/>
+                <path d="M60 44V18"/>
+            </g>
+            <g class="illo-node">
+                <circle cx="20" cy="30" r="5"/><circle cx="100" cy="30" r="5"/>
+                <circle cx="60" cy="18" r="5"/><circle cx="40" cy="44" r="5"/>
+                <circle cx="80" cy="44" r="5"/>
+            </g>
+        </symbol>
+
+        <!-- Content rebuild / portal -->
+        <symbol id="illo-portal" viewBox="0 0 120 80">
+            <g class="illo-line">
+                <rect x="14" y="16" width="30" height="22" rx="3"/>
+                <rect x="14" y="44" width="30" height="22" rx="3"/>
+                <rect x="76" y="16" width="30" height="22" rx="3"/>
+                <rect x="76" y="44" width="30" height="22" rx="3"/>
+                <path d="M50 30h20"/><path d="M64 24l7 6-7 6"/>
+                <path d="M70 54H50"/><path d="M56 48l-7 6 7 6"/>
+            </g>
+            <rect x="76" y="16" width="30" height="22" rx="3" class="illo-fill-accent"/>
+        </symbol>
+
+        <!-- Delta processing -->
+        <symbol id="illo-delta" viewBox="0 0 120 80">
+            <g class="illo-line">
+                <rect x="10" y="24" width="26" height="32" rx="3"/>
+                <rect x="84" y="24" width="26" height="32" rx="3"/>
+                <path d="M40 40h40"/><path d="M74 34l7 6-7 6"/>
+            </g>
+            <path d="M60 22l10 18H50Z" class="illo-fill-accent"/>
+        </symbol>
+    </defs>
+</svg>
+
+<!-- ===== Navigation ===== -->
+<header class="navbar" id="navbar">
+    <div class="container nav-wrapper">
+        <a href="#top" class="brand" aria-label="Vaman Tech home">
+            <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#mark"/></svg>
+            <span class="brand-words">
+                <span class="brand-name">VAMAN TECH</span>
+                <span class="brand-tagline">Mapping Innovation</span>
+            </span>
+        </a>
+
+        <nav class="nav-menu" aria-label="Main">
+            <a href="#capabilities" class="nav-link">Capabilities</a>
+            <a href="#work" class="nav-link">Work</a>
+            <a href="#faqs" class="nav-link">FAQs</a>
+            <a href="#how-we-work" class="nav-link">How We Work</a>
+        </nav>
+
+        <div class="nav-actions">
+            <button class="theme-toggle" id="themeToggle" type="button"
+                    aria-label="Switch to light mode" title="Switch theme">
+                <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4.5"/>
+                    <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/>
+                </svg>
+                <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/>
+                </svg>
+            </button>
+            <a href="#contact" class="btn btn-primary btn-sm nav-cta">Contact Sales</a>
+            <button class="menu-toggle" id="menuToggle" type="button"
+                    aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
+    <a href="#capabilities" class="mobile-nav-link">Capabilities</a>
+    <a href="#work" class="mobile-nav-link">Work</a>
+    <a href="#faqs" class="mobile-nav-link">FAQs</a>
+    <a href="#how-we-work" class="mobile-nav-link">How We Work</a>
+    <a href="#contact" class="mobile-nav-link mobile-nav-cta">Contact Sales</a>
+</nav>
+
+<main id="top">
+
+    <!-- ===== 1. Hero (deep) ===== -->
+    <section class="hero band-deep">
+        <video class="hero-video" autoplay muted loop playsinline preload="metadata"
+               poster="" aria-hidden="true">
+            <source src="reference-materials/HeroVideo2.mp4" type="video/mp4">
+        </video>
+        <div class="hero-scrim"></div>
+        <div class="container hero-content">
+            <p class="eyebrow">Enterprise GIS · Esri ArcGIS</p>
+            <h1 class="hero-headline">Build GIS platforms that grow with your goals</h1>
+            <p class="hero-sub">Whether you're implementing your first system or scaling to support more
+                users, data, and applications, we help you design and build a GIS environment that stays
+                reliable as complexity grows.</p>
+            <ul class="credibility">
+                <li>ArcGIS Enterprise</li>
+                <li>Web &amp; Mobile GIS</li>
+                <li>Python Geoprocessing</li>
+                <li>Spatial Data Architecture</li>
+                <li>APIs &amp; Integration</li>
+            </ul>
+            <div class="hero-actions">
+                <a href="#contact" class="btn btn-primary">Request a Complimentary GIS Assessment</a>
+                <a href="#capabilities" class="btn btn-ghost">See capabilities</a>
             </div>
         </div>
-    </header>
+    </section>
 
-    <!-- Mobile Menu -->
-    <nav class="mobile-menu">
-        <a href="#capabilities" class="mobile-nav-link">Capabilities</a>
-        <a href="#success-stories" class="mobile-nav-link">Success Stories</a>
-        <a href="#faqs" class="mobile-nav-link">FAQs</a>
-        <a href="#how-we-work" class="mobile-nav-link">How We Work</a>
-        <a href="#contact" class="mobile-nav-link">Contact</a>
-    </nav>
-
-    <main>
-        <!-- 1. HERO SECTION -->
-        <section class="hero">
-            <video autoplay muted loop playsinline class="hero-video">
-                <source src="reference-materials/HeroVideo2.mp4" type="video/mp4">
-            </video>
-            <div class="hero-overlay"></div>
-            <div class="hero-content">
-                <div class="container">
-                    <h1 class="hero-headline">Build GIS platforms that grow with your goals</h1>
-                    <p class="hero-subheading">Whether you're implementing your first system or scaling to support more users, data, and applications, we help you design and build a GIS environment that stays reliable as complexity grows.</p>
-                    <div class="credibility-line">
-                        <span class="credential">ArcGIS Enterprise</span>
-                        <span class="separator">•</span>
-                        <span class="credential">Web & Mobile GIS</span>
-                        <span class="separator">•</span>
-                        <span class="credential">Python Geoprocessing</span>
-                        <span class="separator">•</span>
-                        <span class="credential">Spatial Data Architecture</span>
-                        <span class="separator">•</span>
-                        <span class="credential">APIs & Integration</span>
-                    </div>
-                    <div class="hero-cta">
-                        <a href="#contact" class="btn btn-primary">Request a Complimentary GIS Assessment</a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 2. WHAT WE DO SECTION -->
-        <section class="what-we-do">
-            <div class="container">
-                <div class="section-header">
-                    <p class="section-label">Our Approach</p>
-                    <h2>GIS is not a one-time setup</h2>
-                    <p class="section-description">GIS evolves: more data, more users, more integrations, more expectations. Decisions made early affect performance, maintainability, and upgrade paths years later.</p>
-                </div>
-
-                <div class="pillars-grid">
-                    <div class="pillar-card">
-                        <div class="pillar-icon">🏗️</div>
-                        <h3>Architecture</h3>
-                        <p>Enterprise-grade GIS architecture planning. We ensure your systems stay reliable across upgrades, migrations, and scaling.</p>
-                    </div>
-                    <div class="pillar-card">
-                        <div class="pillar-icon">⚙️</div>
-                        <h3>Development</h3>
-                        <p>Applications and automations that solve real spatial challenges. From core infrastructure to custom tools, we build practical GIS solutions.</p>
-                    </div>
-                    <div class="pillar-card">
-                        <div class="pillar-icon">🤝</div>
-                        <h3>Support</h3>
-                        <p>Transparent expertise throughout implementation. We design GIS platforms that remain usable and supportable over time.</p>
-                    </div>
-                </div>
-
-                <p class="vaman-approach">Vaman Tech delivers enterprise-grade GIS architecture, applications, and spatial data systems utilising the Esri ArcGIS platform, ensuring your maps, services, and spatial workflows work reliably at scale.</p>
-            </div>
-        </section>
-
-        <!-- 3. CAPABILITIES SECTION -->
-        <section class="capabilities" id="capabilities">
-            <div class="container">
-                <div class="section-header">
-                    <p class="section-label">What You Can Build</p>
-                    <h2>Capabilities that power modern GIS environments</h2>
-                    <p class="section-description">From core architecture to apps and automation, Vaman Tech helps you build practical GIS solutions that solve real spatial challenges.</p>
-                </div>
-
-                <div class="capabilities-grid">
-                    <div class="capability-card">
-                        <div class="capability-icon">🌐</div>
-                        <h3>ArcGIS Utility Networks</h3>
-                        <p>Modeling real-world gas, electric, and water networks using service-based architectures, branch versioning, and topology.</p>
-                    </div>
-                    <div class="capability-card">
-                        <div class="capability-icon">📈</div>
-                        <h3>Enterprise Upgrades</h3>
-                        <p>Planned upgrade paths across supported and unsupported versions, including intermediate upgrades, backups, and post-upgrade validation.</p>
-                    </div>
-                    <div class="capability-card">
-                        <div class="capability-icon">💾</div>
-                        <h3>ArcSDE / Geodatabase</h3>
-                        <p>Compatibility planning across ArcGIS, RDBMS versions, permissions, and custom database objects.</p>
-                    </div>
-                    <div class="capability-card">
-                        <div class="capability-icon">🔄</div>
-                        <h3>Portal Migrations</h3>
-                        <p>Moving content, services, and integrations across ArcGIS Enterprise environments with inventory-driven planning.</p>
-                    </div>
-                    <div class="capability-card">
-                        <div class="capability-icon">💻</div>
-                        <h3>GIS Application Development</h3>
-                        <p>Web and mobile GIS applications using ArcGIS APIs, modern frameworks, and supportable architectures.</p>
-                    </div>
-                    <div class="capability-card">
-                        <div class="capability-icon">🤖</div>
-                        <h3>Data Automation</h3>
-                        <p>Geoprocessing tools, scheduled workflows, delta processing, and integration pipelines using Python & FME.</p>
-                    </div>
-                </div>
-
-                <div class="capabilities-cta">
-                    <a href="#contact" class="btn btn-secondary">View full capabilities</a>
-                </div>
-            </div>
-        </section>
-
-        <!-- 4. CHALLENGES & SOLUTIONS SECTION -->
-        <section class="challenges">
-            <div class="container">
-                <div class="section-header">
-                    <p class="section-label">Common Pain Points</p>
-                    <h2>Challenges we often hear, and how we help</h2>
-                </div>
-
-                <div class="challenges-list">
-                    <div class="challenge-item">
-                        <div class="challenge-trigger">
-                            <h3>"Scaling our GIS as more users and apps join is overwhelming."</h3>
-                            <span class="toggle-icon">+</span>
-                        </div>
-                        <div class="challenge-content">
-                            <p>We design ArcGIS Enterprise and Online deployments that scale seamlessly, keeping performance, security, and access control intact.</p>
-                        </div>
-                    </div>
-
-                    <div class="challenge-item">
-                        <div class="challenge-trigger">
-                            <h3>"Our spatial data is growing fast and managing it is a headache."</h3>
-                            <span class="toggle-icon">+</span>
-                        </div>
-                        <div class="challenge-content">
-                            <p>We structure geodatabases, build automated data pipelines, and implement versioning so your spatial data stays accurate, accessible, and easy to maintain.</p>
-                        </div>
-                    </div>
-
-                    <div class="challenge-item">
-                        <div class="challenge-trigger">
-                            <h3>"Field teams struggle with offline data collection and mobile workflows."</h3>
-                            <span class="toggle-icon">+</span>
-                        </div>
-                        <div class="challenge-content">
-                            <p>We develop mobile GIS solutions with reliable offline support and smooth synchronization, so field work is efficient and consistent.</p>
-                        </div>
-                    </div>
-
-                    <div class="challenge-item">
-                        <div class="challenge-trigger">
-                            <h3>"Integrating GIS with other systems is always a challenge."</h3>
-                            <span class="toggle-icon">+</span>
-                        </div>
-                        <div class="challenge-content">
-                            <p>We connect GIS to dashboards, operational apps, and ERP systems through APIs and automation, making spatial data part of your broader workflow.</p>
-                        </div>
-                    </div>
-
-                    <div class="challenge-item">
-                        <div class="challenge-trigger">
-                            <h3>"Maintaining GIS workflows over time feels like an endless task."</h3>
-                            <span class="toggle-icon">+</span>
-                        </div>
-                        <div class="challenge-content">
-                            <p>We introduce automation, governance, and best practices so your GIS continues to run smoothly as your environment evolves.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 5. SUCCESS STORIES SECTION -->
-        <section class="success-stories" id="success-stories">
-            <div class="container">
-                <div class="section-header">
-                    <p class="section-label">Proven Results</p>
-                    <h2>Work we've delivered</h2>
-                </div>
-
-                <div class="carousel-container">
-                    <div class="carousel">
-                        <div class="carousel-item">
-                            <div class="case-study-card">
-                                <div class="case-icon">📊</div>
-                                <h3>ArcGIS Enterprise Upgrade & Stabilization</h3>
-                                <p>Upgraded an ArcGIS Enterprise environment across multiple unsupported versions by planning intermediate upgrades, validating compatibility, and resolving post-upgrade service issues.</p>
-                                <div class="case-metrics">
-                                    <p><strong>Outcome:</strong> Systems stabilized, upgrade path validated, minimal downtime</p>
-                                </div>
-                                <a href="#contact" class="btn btn-text">View case study →</a>
-                            </div>
-                        </div>
-
-                        <div class="carousel-item">
-                            <div class="case-study-card">
-                                <div class="case-icon">🌐</div>
-                                <h3>Utility Network Implementation</h3>
-                                <p>Designed and implemented a Utility Network by assessing existing data models, defining migration rules, enabling topology and publishing utility services.</p>
-                                <div class="case-metrics">
-                                    <p><strong>Outcome:</strong> Operational utility network, real-time asset queries, enterprise-scale topology</p>
-                                </div>
-                                <a href="#contact" class="btn btn-text">View case study →</a>
-                            </div>
-                        </div>
-
-                        <div class="carousel-item">
-                            <div class="case-study-card">
-                                <div class="case-icon">🔄</div>
-                                <h3>Portal Migration & Content Rebuild</h3>
-                                <p>Migrated Portal content between environments using automated inventory, service rebuilds, and integration re-provisioning with zero data loss.</p>
-                                <div class="case-metrics">
-                                    <p><strong>Outcome:</strong> Seamless migration, all content recovered, integrations restored</p>
-                                </div>
-                                <a href="#contact" class="btn btn-text">View case study →</a>
-                            </div>
-                        </div>
-
-                        <div class="carousel-item">
-                            <div class="case-study-card">
-                                <div class="case-icon">🤖</div>
-                                <h3>GIS Automation & Data Processing</h3>
-                                <p>Built Python- and FME-based workflows to support delta processing, scheduled updates, and downstream reporting without full data reloads.</p>
-                                <div class="case-metrics">
-                                    <p><strong>Outcome:</strong> Automated workflows, reduced reprocessing, faster reporting cycles</p>
-                                </div>
-                                <a href="#contact" class="btn btn-text">View case study →</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <button class="carousel-prev" aria-label="Previous case">←</button>
-                    <button class="carousel-next" aria-label="Next case">→</button>
-                </div>
-
-                <div class="carousel-dots"></div>
-            </div>
-        </section>
-
-        <!-- 6. FAQs SECTION -->
-        <section class="faqs" id="faqs">
-            <div class="container">
-                <div class="section-header">
-                    <h2>Frequently Asked Questions</h2>
-                    <p class="section-description">Questions we're often asked early on</p>
-                </div>
-
-                <div class="faqs-list">
-                    <div class="faq-item">
-                        <div class="faq-trigger">
-                            <h3>Do we need ArcGIS Enterprise or ArcGIS Online?</h3>
-                            <span class="toggle-icon">+</span>
-                        </div>
-                        <div class="faq-content">
-                            <p>It depends on data sensitivity, customization needs, integrations, and user scale. We help assess the right platform before implementation.</p>
-                        </div>
-                    </div>
-
-                    <div class="faq-item">
-                        <div class="faq-trigger">
-                            <h3>Can we upgrade directly to the latest ArcGIS version?</h3>
-                            <span class="toggle-icon">+</span>
-                        </div>
-                        <div class="faq-content">
-                            <p>Not always. Some upgrades require intermediate versions to remain supported and stable. We plan the right upgrade path for your environment.</p>
-                        </div>
-                    </div>
-
-                    <div class="faq-item">
-                        <div class="faq-trigger">
-                            <h3>Is Utility Network a direct migration from existing network models?</h3>
-                            <span class="toggle-icon">+</span>
-                        </div>
-                        <div class="faq-content">
-                            <p>No. It requires rethinking schema design, workflows, and topology rules. We help you design the migration and plan the transition.</p>
-                        </div>
-                    </div>
-
-                    <div class="faq-item">
-                        <div class="faq-trigger">
-                            <h3>How do custom applications behave during upgrades?</h3>
-                            <span class="toggle-icon">+</span>
-                        </div>
-                        <div class="faq-content">
-                            <p>APIs, authentication, and service endpoints may change. Applications need to be reviewed and updated as part of upgrade planning.</p>
-                        </div>
-                    </div>
-
-                    <div class="faq-item">
-                        <div class="faq-trigger">
-                            <h3>Can automation reduce reprocessing of large datasets?</h3>
-                            <span class="toggle-icon">+</span>
-                        </div>
-                        <div class="faq-content">
-                            <p>Yes. With proper design, workflows can process only changed data instead of full reloads, significantly reducing processing time and resources.</p>
-                        </div>
-                    </div>
-
-                    <div class="faq-item">
-                        <div class="faq-trigger">
-                            <h3>What's included in your support model?</h3>
-                            <span class="toggle-icon">+</span>
-                        </div>
-                        <div class="faq-content">
-                            <p>We provide flexible engagement models including strategy consultation, architecture planning, implementation support, and ongoing technical guidance.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 7. HOW WE WORK SECTION -->
-        <section class="how-we-work" id="how-we-work">
-            <div class="container">
-                <div class="section-header">
-                    <p class="section-label">Our Process</p>
-                    <h2>Flexible delivery, transparent expertise</h2>
-                    <p class="section-description">Vaman Tech adapts to your needs, providing GIS strategy, architecture planning, and development support that fits your stage.</p>
-                </div>
-
-                <div class="process-grid">
-                    <div class="process-step">
-                        <div class="step-number">1</div>
-                        <h3>Assess & Strategy</h3>
-                        <p>We understand your current state, constraints, and goals. Together we define the GIS strategy that aligns with your roadmap.</p>
-                    </div>
-                    <div class="process-step">
-                        <div class="step-number">2</div>
-                        <h3>Architecture Planning</h3>
-                        <p>We design scalable, maintainable GIS infrastructure. Schema, topology, deployment model, and integration points are all defined.</p>
-                    </div>
-                    <div class="process-step">
-                        <div class="step-number">3</div>
-                        <h3>Implementation</h3>
-                        <p>We build the system—infrastructure, applications, automations, migrations. Every step is transparent and validated.</p>
-                    </div>
-                    <div class="process-step">
-                        <div class="step-number">4</div>
-                        <h3>Ongoing Support</h3>
-                        <p>We remain available for questions, optimizations, and future enhancements as your environment grows and changes.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 8. CTA SECTION -->
-        <section class="contact-section" id="contact">
-            <div class="container">
-                <div class="cta-content">
-                    <h2>Ready to build a GIS environment that scales?</h2>
-                    <p>Start with a complimentary assessment. We'll help you define the right strategy and architecture for your goals.</p>
-                    <form class="contact-form" method="POST" action="#contact">
-                        <div class="form-group">
-                            <label for="name">Full Name</label>
-                            <input type="text" id="name" name="name" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="email">Email Address</label>
-                            <input type="email" id="email" name="email" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="company">Company</label>
-                            <input type="text" id="company" name="company">
-                        </div>
-                        <div class="form-group">
-                            <label for="message">Tell us about your GIS environment</label>
-                            <textarea id="message" name="message" rows="4" placeholder="Current system, challenges, goals..."></textarea>
-                        </div>
-                        <button type="submit" class="btn btn-primary">Request Assessment</button>
-                    </form>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Footer -->
-    <footer class="footer">
+    <!-- ===== 2. What we do (raised) ===== -->
+    <section class="section band-raised">
         <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h4>Vaman Tech</h4>
-                    <p>Enterprise GIS solutions using ESRI ArcGIS.</p>
-                </div>
-                <div class="footer-section">
-                    <h4>Quick Links</h4>
-                    <ul>
-                        <li><a href="#capabilities">Capabilities</a></li>
-                        <li><a href="#success-stories">Success Stories</a></li>
-                        <li><a href="#faqs">FAQs</a></li>
-                        <li><a href="#how-we-work">How We Work</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h4>Contact</h4>
-                    <p><a href="mailto:contact@vamantech.com">contact@vamantech.com</a></p>
-                </div>
+            <header class="section-header">
+                <p class="eyebrow">Our approach</p>
+                <h2>GIS is not a one-time setup</h2>
+                <p class="lede">GIS evolves: more data, more users, more integrations, more expectations.
+                    Decisions made early affect performance, maintainability, and upgrade paths years later.</p>
+            </header>
+
+            <div class="pillars">
+                <article class="pillar">
+                    <span class="pillar-index">01</span>
+                    <h3>Architecture</h3>
+                    <p>Enterprise-grade GIS architecture planning, so your systems stay reliable across
+                        upgrades, migrations, and scaling.</p>
+                </article>
+                <article class="pillar">
+                    <span class="pillar-index">02</span>
+                    <h3>Development</h3>
+                    <p>Applications and automations that solve real spatial problems — from core
+                        infrastructure to the tools your teams use daily.</p>
+                </article>
+                <article class="pillar">
+                    <span class="pillar-index">03</span>
+                    <h3>Support</h3>
+                    <p>Transparent expertise through implementation and beyond, designing platforms that
+                        stay usable and supportable over time.</p>
+                </article>
             </div>
-            <div class="footer-bottom">
-                <p>&copy; 2026 Vaman Tech. All rights reserved.</p>
+
+            <p class="statement">Vaman Tech delivers enterprise-grade GIS architecture, applications, and
+                spatial data systems on the Esri ArcGIS platform — ensuring your maps, services, and
+                spatial workflows work reliably at scale.</p>
+        </div>
+    </section>
+
+    <!-- ===== 3. Capabilities — flip cards (deep) ===== -->
+    <section class="section band-deep" id="capabilities">
+        <div class="container">
+            <header class="section-header">
+                <p class="eyebrow">What you can build</p>
+                <h2>Capabilities that power modern GIS environments</h2>
+                <p class="lede">From core architecture to apps and automation, we help you build practical
+                    GIS solutions that solve real spatial challenges.</p>
+                <p class="hint">Hover or tap a card for detail</p>
+            </header>
+
+            <div class="flip-grid">
+                <article class="flip-card" tabindex="0" role="button" aria-pressed="false">
+                    <div class="flip-inner">
+                        <div class="flip-face flip-front">
+                            <svg class="illo" viewBox="0 0 120 80" aria-hidden="true"><use href="#illo-utility"/></svg>
+                            <h3>ArcGIS Utility Networks</h3>
+                            <span class="flip-cue">Details</span>
+                        </div>
+                        <div class="flip-face flip-back">
+                            <h3>ArcGIS Utility Networks</h3>
+                            <p>Modeling real-world gas, electric, and water networks using service-based
+                                architectures, branch versioning, and topology.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="flip-card" tabindex="0" role="button" aria-pressed="false">
+                    <div class="flip-inner">
+                        <div class="flip-face flip-front">
+                            <svg class="illo" viewBox="0 0 120 80" aria-hidden="true"><use href="#illo-upgrade"/></svg>
+                            <h3>ArcGIS Enterprise Upgrades</h3>
+                            <span class="flip-cue">Details</span>
+                        </div>
+                        <div class="flip-face flip-back">
+                            <h3>ArcGIS Enterprise Upgrades</h3>
+                            <p>Planned upgrade paths across supported and unsupported versions — including
+                                intermediate upgrades, backups, and post-upgrade validation.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="flip-card" tabindex="0" role="button" aria-pressed="false">
+                    <div class="flip-inner">
+                        <div class="flip-face flip-front">
+                            <svg class="illo" viewBox="0 0 120 80" aria-hidden="true"><use href="#illo-database"/></svg>
+                            <h3>ArcSDE / Geodatabase</h3>
+                            <span class="flip-cue">Details</span>
+                        </div>
+                        <div class="flip-face flip-back">
+                            <h3>ArcSDE / Geodatabase</h3>
+                            <p>Compatibility planning across ArcGIS and RDBMS versions, permissions, and
+                                custom database objects.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="flip-card" tabindex="0" role="button" aria-pressed="false">
+                    <div class="flip-inner">
+                        <div class="flip-face flip-front">
+                            <svg class="illo" viewBox="0 0 120 80" aria-hidden="true"><use href="#illo-migrate"/></svg>
+                            <h3>Portal Migrations</h3>
+                            <span class="flip-cue">Details</span>
+                        </div>
+                        <div class="flip-face flip-back">
+                            <h3>Portal Migrations</h3>
+                            <p>Moving content, services, and integrations across ArcGIS Enterprise
+                                environments with inventory-driven planning.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="flip-card" tabindex="0" role="button" aria-pressed="false">
+                    <div class="flip-inner">
+                        <div class="flip-face flip-front">
+                            <svg class="illo" viewBox="0 0 120 80" aria-hidden="true"><use href="#illo-app"/></svg>
+                            <h3>GIS Application Development</h3>
+                            <span class="flip-cue">Details</span>
+                        </div>
+                        <div class="flip-face flip-back">
+                            <h3>GIS Application Development</h3>
+                            <p>Web and mobile GIS applications using ArcGIS APIs, modern frameworks, and
+                                supportable architectures.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="flip-card" tabindex="0" role="button" aria-pressed="false">
+                    <div class="flip-inner">
+                        <div class="flip-face flip-front">
+                            <svg class="illo" viewBox="0 0 120 80" aria-hidden="true"><use href="#illo-automation"/></svg>
+                            <h3>Data Automation — Python &amp; FME</h3>
+                            <span class="flip-cue">Details</span>
+                        </div>
+                        <div class="flip-face flip-back">
+                            <h3>Data Automation — Python &amp; FME</h3>
+                            <p>Geoprocessing tools, scheduled workflows, delta processing, and integration
+                                pipelines that cut manual effort.</p>
+                        </div>
+                    </div>
+                </article>
             </div>
         </div>
-    </footer>
+    </section>
 
-    <script src="js/main.js"></script>
+    <!-- ===== 4. Challenges — accordion (raised) ===== -->
+    <section class="section band-raised">
+        <div class="container container-narrow">
+            <header class="section-header">
+                <p class="eyebrow">Common pain points</p>
+                <h2>Challenges we hear, and how we help</h2>
+            </header>
+
+            <div class="accordion" data-accordion>
+                <div class="acc-item">
+                    <button class="acc-trigger" type="button" aria-expanded="false">
+                        <span class="acc-q">"Scaling our GIS as more users and apps join is overwhelming."</span>
+                        <span class="acc-icon" aria-hidden="true"></span>
+                    </button>
+                    <div class="acc-panel"><div class="acc-panel-inner">
+                        <p>We design ArcGIS Enterprise and Online deployments that scale seamlessly, keeping
+                            performance, security, and access control intact.</p>
+                    </div></div>
+                </div>
+
+                <div class="acc-item">
+                    <button class="acc-trigger" type="button" aria-expanded="false">
+                        <span class="acc-q">"Our spatial data is growing fast and managing it is a headache."</span>
+                        <span class="acc-icon" aria-hidden="true"></span>
+                    </button>
+                    <div class="acc-panel"><div class="acc-panel-inner">
+                        <p>We structure geodatabases, build automated data pipelines, and implement
+                            versioning so your spatial data stays accurate, accessible, and easy to maintain.</p>
+                    </div></div>
+                </div>
+
+                <div class="acc-item">
+                    <button class="acc-trigger" type="button" aria-expanded="false">
+                        <span class="acc-q">"Field teams struggle with offline data collection and mobile workflows."</span>
+                        <span class="acc-icon" aria-hidden="true"></span>
+                    </button>
+                    <div class="acc-panel"><div class="acc-panel-inner">
+                        <p>We develop mobile GIS solutions with reliable offline support and smooth
+                            synchronization, so field work is efficient and consistent.</p>
+                    </div></div>
+                </div>
+
+                <div class="acc-item">
+                    <button class="acc-trigger" type="button" aria-expanded="false">
+                        <span class="acc-q">"Integrating GIS with other systems is always a challenge."</span>
+                        <span class="acc-icon" aria-hidden="true"></span>
+                    </button>
+                    <div class="acc-panel"><div class="acc-panel-inner">
+                        <p>We connect GIS to dashboards, operational apps, and ERP systems through APIs and
+                            automation, making spatial data part of your broader workflows.</p>
+                    </div></div>
+                </div>
+
+                <div class="acc-item">
+                    <button class="acc-trigger" type="button" aria-expanded="false">
+                        <span class="acc-q">"Maintaining GIS workflows over time feels like an endless task."</span>
+                        <span class="acc-icon" aria-hidden="true"></span>
+                    </button>
+                    <div class="acc-panel"><div class="acc-panel-inner">
+                        <p>We introduce automation, governance, and best practices so your GIS continues to
+                            run smoothly as your environment evolves.</p>
+                    </div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 5. Work — flip cards (deep) ===== -->
+    <section class="section band-deep" id="work">
+        <div class="container">
+            <header class="section-header">
+                <p class="eyebrow">Proven delivery</p>
+                <h2>Work we've delivered</h2>
+                <p class="hint">Hover or tap a card for detail</p>
+            </header>
+
+            <div class="flip-grid flip-grid-4">
+                <article class="flip-card" tabindex="0" role="button" aria-pressed="false">
+                    <div class="flip-inner">
+                        <div class="flip-face flip-front">
+                            <svg class="illo" viewBox="0 0 120 80" aria-hidden="true"><use href="#illo-stabilize"/></svg>
+                            <h3>ArcGIS Enterprise Upgrade &amp; Stabilization</h3>
+                            <span class="flip-cue">Details</span>
+                        </div>
+                        <div class="flip-face flip-back">
+                            <h3>Enterprise Upgrade &amp; Stabilization</h3>
+                            <p>Upgraded an ArcGIS Enterprise environment across multiple unsupported
+                                versions by planning intermediate upgrades, validating compatibility, and
+                                resolving post-upgrade service issues.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="flip-card" tabindex="0" role="button" aria-pressed="false">
+                    <div class="flip-inner">
+                        <div class="flip-face flip-front">
+                            <svg class="illo" viewBox="0 0 120 80" aria-hidden="true"><use href="#illo-network"/></svg>
+                            <h3>Utility Network Implementation</h3>
+                            <span class="flip-cue">Details</span>
+                        </div>
+                        <div class="flip-face flip-back">
+                            <h3>Utility Network Implementation</h3>
+                            <p>Designed and implemented a Utility Network by assessing existing data models,
+                                defining migration rules, enabling topology, and publishing utility services.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="flip-card" tabindex="0" role="button" aria-pressed="false">
+                    <div class="flip-inner">
+                        <div class="flip-face flip-front">
+                            <svg class="illo" viewBox="0 0 120 80" aria-hidden="true"><use href="#illo-portal"/></svg>
+                            <h3>Portal Migration &amp; Content Rebuild</h3>
+                            <span class="flip-cue">Details</span>
+                        </div>
+                        <div class="flip-face flip-back">
+                            <h3>Portal Migration &amp; Content Rebuild</h3>
+                            <p>Migrated Portal content between environments using automated inventory and
+                                service rebuilds.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="flip-card" tabindex="0" role="button" aria-pressed="false">
+                    <div class="flip-inner">
+                        <div class="flip-face flip-front">
+                            <svg class="illo" viewBox="0 0 120 80" aria-hidden="true"><use href="#illo-delta"/></svg>
+                            <h3>GIS Automation &amp; Data Processing</h3>
+                            <span class="flip-cue">Details</span>
+                        </div>
+                        <div class="flip-face flip-back">
+                            <h3>GIS Automation &amp; Data Processing</h3>
+                            <p>Built Python- and FME-based workflows supporting delta processing, scheduled
+                                updates, and downstream reporting without full data reloads.</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 6. FAQs — accordion (raised) ===== -->
+    <section class="section band-raised" id="faqs">
+        <div class="container container-narrow">
+            <header class="section-header">
+                <p class="eyebrow">Before we start</p>
+                <h2>Questions we're often asked early on</h2>
+            </header>
+
+            <div class="accordion" data-accordion>
+                <div class="acc-item">
+                    <button class="acc-trigger" type="button" aria-expanded="false">
+                        <span class="acc-q">Do we need ArcGIS Enterprise or ArcGIS Online?</span>
+                        <span class="acc-icon" aria-hidden="true"></span>
+                    </button>
+                    <div class="acc-panel"><div class="acc-panel-inner">
+                        <p>It depends on data sensitivity, customization needs, integrations, and user
+                            scale. We help assess the right platform before implementation.</p>
+                    </div></div>
+                </div>
+
+                <div class="acc-item">
+                    <button class="acc-trigger" type="button" aria-expanded="false">
+                        <span class="acc-q">Can we upgrade directly to the latest ArcGIS version?</span>
+                        <span class="acc-icon" aria-hidden="true"></span>
+                    </button>
+                    <div class="acc-panel"><div class="acc-panel-inner">
+                        <p>Not always. Some upgrades require intermediate versions to remain supported and
+                            stable.</p>
+                    </div></div>
+                </div>
+
+                <div class="acc-item">
+                    <button class="acc-trigger" type="button" aria-expanded="false">
+                        <span class="acc-q">Is Utility Network a direct migration from existing network models?</span>
+                        <span class="acc-icon" aria-hidden="true"></span>
+                    </button>
+                    <div class="acc-panel"><div class="acc-panel-inner">
+                        <p>No. It requires rethinking schema design, workflows, and topology rules.</p>
+                    </div></div>
+                </div>
+
+                <div class="acc-item">
+                    <button class="acc-trigger" type="button" aria-expanded="false">
+                        <span class="acc-q">How do custom applications behave during upgrades?</span>
+                        <span class="acc-icon" aria-hidden="true"></span>
+                    </button>
+                    <div class="acc-panel"><div class="acc-panel-inner">
+                        <p>APIs, authentication, and service endpoints may change. Applications need to be
+                            reviewed and updated as part of upgrade planning.</p>
+                    </div></div>
+                </div>
+
+                <div class="acc-item">
+                    <button class="acc-trigger" type="button" aria-expanded="false">
+                        <span class="acc-q">Can automation reduce reprocessing of large datasets?</span>
+                        <span class="acc-icon" aria-hidden="true"></span>
+                    </button>
+                    <div class="acc-panel"><div class="acc-panel-inner">
+                        <p>Yes. With proper design, workflows can process only changed data instead of full
+                            reloads.</p>
+                    </div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 7. How we work (deep) ===== -->
+    <section class="section band-deep" id="how-we-work">
+        <div class="container">
+            <header class="section-header">
+                <p class="eyebrow">How we work</p>
+                <h2>Flexible delivery, transparent expertise</h2>
+                <p class="lede">Vaman Tech adapts to your needs, providing GIS strategy, architecture
+                    planning, and development support that fits your stage.</p>
+            </header>
+
+            <ol class="process">
+                <li class="process-step">
+                    <span class="step-num">1</span>
+                    <h3>Assess &amp; strategy</h3>
+                    <p>We map the current state, constraints, and goals, then define a GIS strategy that
+                        matches your roadmap.</p>
+                </li>
+                <li class="process-step">
+                    <span class="step-num">2</span>
+                    <h3>Architecture planning</h3>
+                    <p>Schema, topology, deployment model, and integration points — designed to be scalable
+                        and maintainable.</p>
+                </li>
+                <li class="process-step">
+                    <span class="step-num">3</span>
+                    <h3>Implementation</h3>
+                    <p>Infrastructure, applications, automations, migrations — built and validated in
+                        transparent stages.</p>
+                </li>
+                <li class="process-step">
+                    <span class="step-num">4</span>
+                    <h3>Ongoing support</h3>
+                    <p>We stay available for questions, optimization, and enhancements as your environment
+                        grows.</p>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- ===== 8. Contact (brand) ===== -->
+    <section class="section band-brand" id="contact">
+        <div class="container container-narrow">
+            <header class="section-header">
+                <h2>Ready to build a GIS environment that scales?</h2>
+                <p class="lede">Start with a complimentary assessment. We'll help you define the right
+                    strategy and architecture for your goals.</p>
+            </header>
+
+            <form class="contact-form" id="contactForm" novalidate>
+                <div class="field">
+                    <label for="name">Full name</label>
+                    <input type="text" id="name" name="name" autocomplete="name" required>
+                </div>
+                <div class="field">
+                    <label for="email">Work email</label>
+                    <input type="email" id="email" name="email" autocomplete="email" required>
+                </div>
+                <div class="field">
+                    <label for="company">Company</label>
+                    <input type="text" id="company" name="company" autocomplete="organization">
+                </div>
+                <div class="field field-full">
+                    <label for="message">Tell us about your GIS environment</label>
+                    <textarea id="message" name="message" rows="4"
+                              placeholder="Current system, challenges, goals…"></textarea>
+                </div>
+                <div class="field-full form-actions">
+                    <button type="submit" class="btn btn-primary">Request assessment</button>
+                    <p class="form-note" id="formNote" role="status"></p>
+                </div>
+            </form>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="container footer-grid">
+        <div class="footer-brand">
+            <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#mark"/></svg>
+            <div>
+                <p class="brand-name">VAMAN TECH</p>
+                <p class="footer-blurb">Enterprise GIS architecture, applications, and spatial data
+                    systems on the Esri ArcGIS platform.</p>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h4>Explore</h4>
+            <ul>
+                <li><a href="#capabilities">Capabilities</a></li>
+                <li><a href="#work">Work</a></li>
+                <li><a href="#faqs">FAQs</a></li>
+                <li><a href="#how-we-work">How we work</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Contact</h4>
+            <ul>
+                <li><a href="mailto:contact@vamantech.com">contact@vamantech.com</a></li>
+                <li><a href="#contact">Request an assessment</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="container footer-bottom">
+        <p>&copy; 2026 Vaman Tech. All rights reserved.</p>
+    </div>
+</footer>
+
+<script src="js/main.js"></script>
 </body>
 </html>
