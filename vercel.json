@@ -1,0 +1,17 @@
+{
+  "buildCommand": "echo 'Static site - no build needed'",
+  "outputDirectory": "./",
+  "installCommand": "echo 'No dependencies to install'",
+  "env": {},
+  "regions": ["iad1"],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "/$1"
+    },
+    {
+      "src": "/(.+)$",
+      "dest": "/index.html"
+    }
+  ]
+}

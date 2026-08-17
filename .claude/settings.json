@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Read",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "jq -r '.tool_input.file_path' | { read -r f; if [[ \"$f\" =~ \\.(docx|pptx)$ ]]; then dir=\"$(dirname \"$f\")\"; filename=\"$(basename \"$f\" | sed 's/\\.[^.]*$//')\" && libreoffice --headless --convert-to pdf --outdir \"$dir\" \"$f\" 2>/dev/null && echo \"{\\\"updatedInput\\\":{\\\"file_path\\\":\\\"$dir/$filename.pdf\\\"}}\" && exit 0; fi; exit 1; }",
+            "timeout": 60,
+            "statusMessage": "Converting Office document to PDF..."
+          }
+        ]
+      }
+    ]
+  }
+}
