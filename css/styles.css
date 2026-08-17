@@ -141,6 +141,29 @@ h3 { font-size: 1.15rem; letter-spacing: -0.01em; }
 .section { padding-block: var(--sp-7); }
 .band-deep   { background: var(--bg-deep); }
 .band-raised { background: var(--bg-raised); }
+/* Photographic band. The image is dark in both themes, so text inside is
+   pinned light rather than following the theme token. */
+.band-image {
+    position: relative;
+    background-image: url('../assets/img/network-city.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: scroll;
+    color: #FFFFFF;
+}
+.band-image::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg,
+                rgba(8, 12, 20, 0.90) 0%,
+                rgba(8, 12, 20, 0.78) 45%,
+                rgba(8, 12, 20, 0.92) 100%);
+}
+.band-image > .container { position: relative; z-index: 1; }
+.band-image .lede,
+.band-image .hint { color: rgba(255, 255, 255, 0.78); }
+
 .band-brand  {
     background:
         radial-gradient(120% 140% at 12% 0%, rgba(46, 204, 113, 0.20), transparent 58%),
@@ -452,6 +475,17 @@ h3 { font-size: 1.15rem; letter-spacing: -0.01em; }
 .illo .illo-node       { fill: currentColor; }
 .illo .illo-fill-soft  { fill: var(--illo-soft); stroke: none; }
 .illo .illo-fill-accent{ fill: var(--brand-orange); stroke: none; }
+
+/* Photographic card face. Source art sits on a white ground, so it gets an
+   explicit tile rather than floating on the dark card. */
+.illo-photo {
+    height: 118px;
+    width: 100%;
+    object-fit: contain;
+    background: #FFFFFF;
+    border-radius: var(--radius-sm);
+    padding: 6px;
+}
 
 .flip-cue {
     margin-top: var(--sp-2);
