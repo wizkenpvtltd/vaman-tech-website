@@ -1,101 +1,55 @@
 # Vercel Auto-Deploy Setup
 
-## Current Status
-✅ Project deployed to Vercel: https://vaman-tech-website.vercel.app
-✅ Local git repository initialized with initial commit
-⏳ GitHub integration pending (user action required)
+## Status
 
-## To Enable Auto-Deployment from Git
+- ✅ Deployed to Vercel: https://vaman-tech-website.vercel.app
+- ✅ Code pushed to GitHub: https://github.com/wizkenpvtltd/vaman-tech-website (branch `main`)
+- ⏳ **Git integration not yet connected** — needs one manual step (below)
 
-Auto-deployment requires connecting your GitHub repository to Vercel. Follow these steps:
+## Remaining step: connect the repo in the Vercel dashboard
 
-### Step 1: Create GitHub Repository
+`vercel git connect` fails from the CLI because the Vercel GitHub App has not been
+installed on the `wizkenpvtltd` organization. Installing it is an authorization
+step that must happen in the browser.
 
-1. Go to https://github.com/new
-2. Create a new repository named `vaman-tech-website`
-3. Set visibility to **Public** or **Private** (your choice)
-4. **Do NOT** initialize with README, .gitignore, or license (we already have these)
-5. Click "Create repository"
+1. Open https://vercel.com/wiz-ken/vaman-tech-website/settings/git
+2. **Connect Git Repository** → **GitHub** → authorize
+3. If prompted, install the Vercel app for the `wizkenpvtltd` org
+4. Select `vaman-tech-website`
 
-### Step 2: Add Remote and Push to GitHub
+If the repo isn't listed, its access scope is too narrow: use **Configure GitHub App**
+and grant access to that repository specifically.
 
-Run these commands in your terminal:
-
-```bash
-cd C:\Users\wizke\OneDrive\Desktop\Claude\vaman-tech-website
-
-# Add GitHub as remote (replace YOUR_USERNAME with your actual GitHub username)
-git remote add origin https://github.com/YOUR_USERNAME/vaman-tech-website.git
-
-# Rename branch to main (Vercel default)
-git branch -M main
-
-# Push to GitHub
-git push -u origin main
-```
-
-### Step 3: Connect GitHub to Vercel
-
-1. Go to https://vercel.com/dashboard
-2. Click on the "vaman-tech-website" project
-3. Go to **Settings** → **Git**
-4. Click "Connect Git Repository"
-5. Select **GitHub** and authorize
-6. Select your `vaman-tech-website` repository
-7. Vercel will automatically detect the connection
-
-### Step 4: Verify Auto-Deployment
-
-Once connected, you should see:
-- ✅ Git Integration status shows "Connected"
-- ✅ Production branch set to `main`
-- ✅ Auto-deployment enabled
-
-## Auto-Deployment Workflow
-
-After setup, your workflow is:
+## After connecting
 
 ```bash
-# Make changes locally
-# ... edit files ...
-
-# Commit changes
 git add .
 git commit -m "Description of changes"
-
-# Push to GitHub
 git push origin main
-
-# Vercel automatically deploys! 🚀
-# Check https://vercel.com/dashboard to watch the build
 ```
 
-## Current Vercel Project Details
+Vercel builds and deploys on every push to `main`. Pushes to other branches get
+preview deployments with their own URLs.
 
-- **Project Name**: vaman-tech-website
-- **Deployment URL**: https://vaman-tech-website.vercel.app
-- **Inspector**: https://vercel.com/wiz-ken/vaman-tech-website
-- **Last Deployment**: Just now (manual CLI)
-- **Status**: Ready ✅
+## Project details
 
-## Troubleshooting
+| | |
+|---|---|
+| Project | `vaman-tech-website` |
+| Production URL | https://vaman-tech-website.vercel.app |
+| Dashboard | https://vercel.com/wiz-ken/vaman-tech-website |
+| Repo | https://github.com/wizkenpvtltd/vaman-tech-website |
+| Production branch | `main` |
 
-**If auto-deployment doesn't start:**
-- Verify GitHub repository is public or you have access
-- Check Vercel Settings → Git to confirm integration
-- Ensure branch is set to `main` (not `master`)
-- Try pushing again: `git push origin main`
+## Manual deploy (works today, no Git integration needed)
 
-**To manually trigger deployment:**
 ```bash
 vercel --prod
 ```
 
-**To check deployment status:**
-```bash
-vercel project inspect
-```
+## Known issues
 
----
-
-Once you complete Steps 1-3 above, every `git push origin main` will automatically deploy to Vercel! 🎯
+- The contact form does not submit anywhere. It posts to `#contact` and shows a
+  JavaScript alert. Needs a real endpoint before launch.
+- `reference-materials/HeroVideo2.mp4` (34MB) is committed to git history. Works,
+  but the video would sit better under `assets/video/` as a production asset.
