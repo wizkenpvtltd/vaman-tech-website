@@ -472,19 +472,27 @@ h3 { font-size: 1.15rem; letter-spacing: -0.01em; }
     stroke-linecap: round;
     stroke-linejoin: round;
 }
-.illo .illo-node       { fill: currentColor; }
-.illo .illo-fill-soft  { fill: var(--illo-soft); stroke: none; }
-.illo .illo-fill-accent{ fill: var(--brand-orange); stroke: none; }
+.illo .illo-node        { fill: currentColor; stroke: none; }
+.illo .illo-fill-soft   { fill: var(--illo-soft); stroke: none; }
+.illo .illo-fill-accent { fill: var(--brand-orange); stroke: none; }
 
-/* Photographic card face. Source art sits on a white ground, so it gets an
-   explicit tile rather than floating on the dark card. */
-.illo-photo {
-    height: 118px;
-    width: 100%;
-    object-fit: contain;
-    background: #FFFFFF;
-    border-radius: var(--radius-sm);
-    padding: 6px;
+/* Secondary stroke and node, in brand green, for a second read in the art */
+.illo .illo-line-2 {
+    fill: none;
+    stroke: var(--brand-green);
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.illo .illo-node-2 { fill: var(--brand-green); stroke: none; }
+
+/* Recessive detail: baselines, dividers, placeholder rows */
+.illo .illo-dim {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    opacity: 0.32;
 }
 
 .flip-cue {
