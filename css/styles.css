@@ -716,3 +716,44 @@ h3 { font-size: 1.15rem; letter-spacing: -0.01em; }
     .flip-card:focus-visible .flip-back,
     .flip-card.flipped .flip-back { opacity: 1; pointer-events: auto; }
 }
+
+/* ============================================================
+   Industries
+   ============================================================ */
+.industry-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+    gap: var(--sp-3);
+}
+
+.industry {
+    padding: var(--sp-3);
+    background: var(--surface);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius);
+    transition: transform .3s var(--ease), border-color .3s var(--ease);
+}
+.industry:hover { transform: translateY(-4px); border-color: var(--accent); }
+
+.ind-icon {
+    width: 40px;
+    height: 40px;
+    color: var(--accent);
+    margin-bottom: var(--sp-2);
+}
+.ind-stroke {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.industry h3 { font-size: 1.05rem; margin-bottom: 8px; }
+.industry p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; }
+
+@media (max-width: 640px) {
+    .industry-grid { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+    .industry { padding: var(--sp-2); }
+    .ind-icon { width: 34px; height: 34px; }
+}

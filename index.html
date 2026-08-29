@@ -137,6 +137,44 @@
             </g>
             <path d="M60 22l10 18H50Z" class="illo-fill-accent"/>
         </symbol>
+
+        <!-- Industry icons -->
+        <symbol id="ind-utilities" viewBox="0 0 48 48">
+            <g class="ind-stroke">
+                <path d="M24 6v36M14 42l10-36 10 36"/>
+                <path d="M17 18h14M15.5 26h17"/>
+                <path d="M18 12L6 16M30 12l12 4"/>
+            </g>
+        </symbol>
+        <symbol id="ind-government" viewBox="0 0 48 48">
+            <g class="ind-stroke">
+                <path d="M6 18L24 8l18 10"/>
+                <path d="M10 18v18M18 18v18M30 18v18M38 18v18"/>
+                <path d="M5 36h38M8 42h32"/>
+            </g>
+        </symbol>
+        <symbol id="ind-oilgas" viewBox="0 0 48 48">
+            <g class="ind-stroke">
+                <path d="M4 30h13M31 30h13"/>
+                <rect x="17" y="24" width="14" height="12" rx="2"/>
+                <path d="M24 24v-8M20 12h8"/>
+                <path d="M10 24v12M38 24v12"/>
+            </g>
+        </symbol>
+        <symbol id="ind-transport" viewBox="0 0 48 48">
+            <g class="ind-stroke">
+                <path d="M8 40c0-12 10-10 10-18S10 12 10 6"/>
+                <path d="M22 42c12-4 8-14 16-16"/>
+                <circle cx="10" cy="6" r="3"/>
+                <circle cx="38" cy="26" r="3"/>
+            </g>
+        </symbol>
+        <symbol id="ind-healthcare" viewBox="0 0 48 48">
+            <g class="ind-stroke">
+                <path d="M24 42S8 32 8 20a10 10 0 0 1 16-6 10 10 0 0 1 16 6c0 3-1 5.6-2.5 8"/>
+                <path d="M14 26h6l3-6 4 12 3-6h6"/>
+            </g>
+        </symbol>
     </defs>
 </svg>
 
@@ -152,6 +190,7 @@
         </a>
 
         <nav class="nav-menu" aria-label="Main">
+            <a href="#industries" class="nav-link">Industries</a>
             <a href="#capabilities" class="nav-link">Capabilities</a>
             <a href="#work" class="nav-link">Work</a>
             <a href="#faqs" class="nav-link">FAQs</a>
@@ -179,6 +218,7 @@
 </header>
 
 <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
+    <a href="#industries" class="mobile-nav-link">Industries</a>
     <a href="#capabilities" class="mobile-nav-link">Capabilities</a>
     <a href="#work" class="mobile-nav-link">Work</a>
     <a href="#faqs" class="mobile-nav-link">FAQs</a>
@@ -252,8 +292,58 @@
         </div>
     </section>
 
-    <!-- ===== 3. Capabilities — flip cards (deep) ===== -->
-    <section class="section band-deep" id="capabilities">
+    <!-- ===== 3. Industries (deep) ===== -->
+    <section class="section band-deep" id="industries">
+        <div class="container">
+            <header class="section-header">
+                <p class="eyebrow">Industries we work with</p>
+                <h2>Sectors where spatial data carries the operation</h2>
+                <p class="lede">Enterprise GIS looks different in each sector — different data models,
+                    different regulatory pressure, different field realities. These are the environments
+                    our work is built around.</p>
+            </header>
+
+            <div class="industry-grid">
+                <article class="industry">
+                    <svg class="ind-icon" viewBox="0 0 48 48" aria-hidden="true"><use href="#ind-utilities"/></svg>
+                    <h3>Utilities</h3>
+                    <p>Gas, electric, and water networks modelled in the ArcGIS Utility Network — branch
+                        versioning, topology, and published services that hold up as the network grows.</p>
+                </article>
+
+                <article class="industry">
+                    <svg class="ind-icon" viewBox="0 0 48 48" aria-hidden="true"><use href="#ind-government"/></svg>
+                    <h3>Government</h3>
+                    <p>State and local agencies running authoritative spatial data, with enterprise
+                        deployments and portal access that non-specialist staff can actually use.</p>
+                </article>
+
+                <article class="industry">
+                    <svg class="ind-icon" viewBox="0 0 48 48" aria-hidden="true"><use href="#ind-oilgas"/></svg>
+                    <h3>Oil &amp; Gas</h3>
+                    <p>Pipeline and facility networks kept accurate across operations, and integrated with
+                        the business systems that depend on them.</p>
+                </article>
+
+                <article class="industry">
+                    <svg class="ind-icon" viewBox="0 0 48 48" aria-hidden="true"><use href="#ind-transport"/></svg>
+                    <h3>Transportation</h3>
+                    <p>Route, corridor, and asset networks maintained through automated pipelines rather
+                        than manual reloads.</p>
+                </article>
+
+                <article class="industry">
+                    <svg class="ind-icon" viewBox="0 0 48 48" aria-hidden="true"><use href="#ind-healthcare"/></svg>
+                    <h3>Healthcare</h3>
+                    <p>Facility networks and service-area analysis, connecting spatial data to the
+                        operational systems planning teams already use.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 4. Capabilities — flip cards (raised) ===== -->
+    <section class="section band-raised" id="capabilities">
         <div class="container">
             <header class="section-header">
                 <p class="eyebrow">What you can build</p>
@@ -358,8 +448,8 @@
         </div>
     </section>
 
-    <!-- ===== 4. Challenges — accordion (raised) ===== -->
-    <section class="section band-raised">
+    <!-- ===== 5. Challenges — accordion (deep) ===== -->
+    <section class="section band-deep">
         <div class="container container-narrow">
             <header class="section-header">
                 <p class="eyebrow">Common pain points</p>
@@ -425,7 +515,7 @@
         </div>
     </section>
 
-    <!-- ===== 5. Work — flip cards (deep) ===== -->
+    <!-- ===== 6. Work — flip cards (image) ===== -->
     <section class="section band-deep band-image" id="work">
         <div class="container">
             <header class="section-header">
@@ -499,7 +589,7 @@
         </div>
     </section>
 
-    <!-- ===== 6. FAQs — accordion (raised) ===== -->
+    <!-- ===== 7. FAQs — accordion (raised) ===== -->
     <section class="section band-raised" id="faqs">
         <div class="container container-narrow">
             <header class="section-header">
@@ -565,7 +655,7 @@
         </div>
     </section>
 
-    <!-- ===== 7. How we work (deep) ===== -->
+    <!-- ===== 8. How we work (deep) ===== -->
     <section class="section band-deep" id="how-we-work">
         <div class="container">
             <header class="section-header">
@@ -604,7 +694,7 @@
         </div>
     </section>
 
-    <!-- ===== 8. Contact (brand) ===== -->
+    <!-- ===== 9. Contact (brand) ===== -->
     <section class="section band-brand" id="contact">
         <div class="container container-narrow">
             <header class="section-header">
@@ -653,6 +743,7 @@
         <div class="footer-col">
             <h4>Explore</h4>
             <ul>
+                <li><a href="#industries">Industries</a></li>
                 <li><a href="#capabilities">Capabilities</a></li>
                 <li><a href="#work">Work</a></li>
                 <li><a href="#faqs">FAQs</a></li>
