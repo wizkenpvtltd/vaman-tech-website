@@ -765,3 +765,28 @@ h3 { font-size: 1.15rem; letter-spacing: -0.01em; }
     .industry { padding: var(--sp-2); }
     .ind-icon { width: 34px; height: 34px; }
 }
+
+/* ============================================================
+   Capability card photography
+   ============================================================ */
+
+/* The image bleeds past the face padding to the card edge. The face already
+   clips to its radius, so the top corners round for free. A mask fades the
+   lower edge into the card surface in whichever theme is active, instead of
+   cutting off at a hard line. */
+.card-img {
+    width: calc(100% + (var(--sp-4) * 2));
+    max-width: none;            /* the base img reset caps at 100%, which kills the bleed */
+    height: 168px;
+    margin: calc(var(--sp-4) * -1) calc(var(--sp-4) * -1) 0;
+    object-fit: cover;
+    flex-shrink: 0;
+    -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+            mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+}
+
+.flip-front .card-img + h3 { margin-top: var(--sp-2); }
+
+@media (max-width: 640px) {
+    .card-img { height: 140px; }
+}
